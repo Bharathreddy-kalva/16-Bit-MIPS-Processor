@@ -1,0 +1,223 @@
+Time resolution is 1 ps
+----- Starting Processor Simulation -----
+[IMEM] Time=                   0 | PC=0xxxxx | Instruction=0xxxxx
+[RF READ] Time=                   0 | rx = x (0xxxxx) | rx = x (0xxxxx)
+[PC RESET] Time=                   0 | PC <= 0x0000
+[IMEM] Time=                   0 | PC=0x0000 | Instruction=0x3001
+[CU] Time=                   0 | opcode=0011 | funct=0001 | reg_write=1 | alu_sel=000 | jump=0 | branch_eq=0 | branch_neq=0
+[RF READ] Time=                   0 | r0 = 0 (0x0000) | r0 = 0 (0x0000)
+[ALU] Time=                   0 | A=0 (0x0000) | B=0 (0x0000) | ALU_Sel=000 | Result=0 (0x0000)
+[ALU] Time=                   0 | A=0 (0x0000) | B=1 (0x0001) | ALU_Sel=000 | Result=1 (0x0001)
+[PC RESET] Time=                5000 | PC <= 0x0000
+[RF WRITE] Time=                5000 | Reg[0] <= 1 (0x0001)
+[RF READ] Time=                5000 | r0 = 1 (0x0001) | r0 = 1 (0x0001)
+[ALU] Time=                5000 | A=1 (0x0001) | B=1 (0x0001) | ALU_Sel=000 | Result=2 (0x0002)
+[PC UPDATE] Time=               15000 | PC <= 0x0002
+[RF WRITE] Time=               15000 | Reg[0] <= 2 (0x0002)
+[RF READ] Time=               15000 | r0 = 2 (0x0002) | r0 = 2 (0x0002)
+[IMEM] Time=               15000 | PC=0x0002 | Instruction=0x1001
+[ALU] Time=               15000 | A=2 (0x0002) | B=1 (0x0001) | ALU_Sel=000 | Result=3 (0x0003)
+[CU] Time=               15000 | opcode=0001 | funct=0001 | reg_write=0 | alu_sel=000 | jump=0 | branch_eq=0 | branch_neq=0
+Instruction 1 | PC=0x0002 | Binary=0x1001
+  ASM:                                 addi $s1, $zero, 5
+  rs=r0 = 2 | rd=r0 = 2
+  ALU Result = 3 (0x0003)
+  No register write this cycle.
+  Expected Output:                        $s1 = 5
+------------------------------------------------
+[PC UPDATE] Time=               25000 | PC <= 0x0004
+[IMEM] Time=               25000 | PC=0x0004 | Instruction=0x2011
+[RF READ] Time=               25000 | r0 = 2 (0x0002) | r1 = 0 (0x0000)
+[CU] Time=               25000 | opcode=0010 | funct=0001 | reg_write=1 | alu_sel=000 | jump=0 | branch_eq=0 | branch_neq=0
+Instruction 2 | PC=0x0004 | Binary=0x2011
+  ASM:                                 addi $s2, $zero, 5
+  rs=r0 = 2 | rd=r1 = 0
+  ALU Result = 3 (0x0003)
+  Register Write: r1 <= 2 (0x0002)
+  Expected Output:                        $s2 = 5
+------------------------------------------------
+[PC UPDATE] Time=               35000 | PC <= 0x0006
+[RF WRITE] Time=               35000 | Reg[1] <= 2 (0x0002)
+[RF READ] Time=               35000 | r0 = 2 (0x0002) | r1 = 2 (0x0002)
+[IMEM] Time=               35000 | PC=0x0006 | Instruction=0x0001
+[RF READ] Time=               35000 | r0 = 2 (0x0002) | r0 = 2 (0x0002)
+[CU] Time=               35000 | opcode=0000 | funct=0001 | reg_write=1 | alu_sel=001 | jump=0 | branch_eq=0 | branch_neq=0
+[ALU] Time=               35000 | A=2 (0x0002) | B=1 (0x0001) | ALU_Sel=001 | Result=1 (0x0001)
+[ALU] Time=               35000 | A=2 (0x0002) | B=2 (0x0002) | ALU_Sel=001 | Result=0 (0x0000)
+Instruction 3 | PC=0x0006 | Binary=0x0001
+  ASM:                                   beq $s1, $s2, +1
+  rs=r0 = 2 | rd=r0 = 2
+  ALU Result = 0 (0x0000)
+  Register Write: r0 <= 0 (0x0000)
+  Expected Output:                   branch taken
+------------------------------------------------
+[PC UPDATE] Time=               45000 | PC <= 0x0008
+[RF WRITE] Time=               45000 | Reg[0] <= 0 (0x0000)
+[RF READ] Time=               45000 | r0 = 0 (0x0000) | r0 = 0 (0x0000)
+[IMEM] Time=               45000 | PC=0x0008 | Instruction=0x0002
+[ALU] Time=               45000 | A=0 (0x0000) | B=2 (0x0002) | ALU_Sel=001 | Result=65534 (0xfffe)
+[ALU] Time=               45000 | A=0 (0x0000) | B=0 (0x0000) | ALU_Sel=001 | Result=0 (0x0000)
+[CU] Time=               45000 | opcode=0000 | funct=0010 | reg_write=1 | alu_sel=100 | jump=0 | branch_eq=0 | branch_neq=0
+[ALU] Time=               45000 | A=0 (0x0000) | B=0 (0x0000) | ALU_Sel=100 | Result=0 (0x0000)
+Instruction 4 | PC=0x0008 | Binary=0x0002
+  ASM:                                 addi $s3, $zero, 7
+  rs=r0 = 0 | rd=r0 = 0
+  ALU Result = 0 (0x0000)
+  Register Write: r0 <= 0 (0x0000)
+  Expected Output:                        skipped
+------------------------------------------------
+[PC UPDATE] Time=               55000 | PC <= 0x000a
+[RF WRITE] Time=               55000 | Reg[0] <= 0 (0x0000)
+[IMEM] Time=               55000 | PC=0x000a | Instruction=0x0003
+[CU] Time=               55000 | opcode=0000 | funct=0011 | reg_write=1 | alu_sel=010 | jump=0 | branch_eq=0 | branch_neq=0
+[ALU] Time=               55000 | A=0 (0x0000) | B=0 (0x0000) | ALU_Sel=010 | Result=0 (0x0000)
+Instruction 5 | PC=0x000a | Binary=0x0003
+  ASM:                                   addi $s3, $s3, 2
+  rs=r0 = 0 | rd=r0 = 0
+  ALU Result = 0 (0x0000)
+  Register Write: r0 <= 0 (0x0000)
+  Expected Output:                        $s3 = 2
+------------------------------------------------
+[PC UPDATE] Time=               65000 | PC <= 0x000c
+[RF WRITE] Time=               65000 | Reg[0] <= 0 (0x0000)
+[IMEM] Time=               65000 | PC=0x000c | Instruction=0x0004
+[CU] Time=               65000 | opcode=0000 | funct=0100 | reg_write=1 | alu_sel=011 | jump=0 | branch_eq=0 | branch_neq=0
+[ALU] Time=               65000 | A=0 (0x0000) | B=0 (0x0000) | ALU_Sel=011 | Result=0 (0x0000)
+Instruction 6 | PC=0x000c | Binary=0x0004
+  ASM:                                 addi $s4, $zero, 7
+  rs=r0 = 0 | rd=r0 = 0
+  ALU Result = 0 (0x0000)
+  Register Write: r0 <= 0 (0x0000)
+  Expected Output:                        $s4 = 7
+------------------------------------------------
+[PC UPDATE] Time=               75000 | PC <= 0x000e
+[RF WRITE] Time=               75000 | Reg[0] <= 0 (0x0000)
+[IMEM] Time=               75000 | PC=0x000e | Instruction=0x4001
+[CU] Time=               75000 | opcode=0100 | funct=0001 | reg_write=0 | alu_sel=001 | jump=0 | branch_eq=0 | branch_neq=1
+[ALU] Time=               75000 | A=0 (0x0000) | B=0 (0x0000) | ALU_Sel=001 | Result=0 (0x0000)
+Instruction 7 | PC=0x000e | Binary=0x4001
+  ASM:                                   bne $s1, $s4, +1
+  rs=r0 = 0 | rd=r0 = 0
+  ALU Result = 0 (0x0000)
+  No register write this cycle.
+  Expected Output:                   branch taken
+------------------------------------------------
+[PC UPDATE] Time=               85000 | PC <= 0x0010
+[IMEM] Time=               85000 | PC=0x0010 | Instruction=0x5011
+[RF READ] Time=               85000 | r0 = 0 (0x0000) | r1 = 2 (0x0002)
+[CU] Time=               85000 | opcode=0101 | funct=0001 | reg_write=0 | alu_sel=001 | jump=0 | branch_eq=1 | branch_neq=0
+[ALU] Time=               85000 | A=0 (0x0000) | B=2 (0x0002) | ALU_Sel=001 | Result=65534 (0xfffe)
+Instruction 8 | PC=0x0010 | Binary=0x5011
+  ASM:                                 addi $s5, $zero, 7
+  rs=r0 = 0 | rd=r1 = 2
+  ALU Result = 65534 (0xfffe)
+  No register write this cycle.
+  Expected Output:                        skipped
+------------------------------------------------
+[PC UPDATE] Time=               95000 | PC <= 0x0012
+[IMEM] Time=               95000 | PC=0x0012 | Instruction=0x0000
+[CU] Time=               95000 | opcode=0000 | funct=0000 | reg_write=1 | alu_sel=000 | jump=0 | branch_eq=0 | branch_neq=0
+[RF READ] Time=               95000 | r0 = 0 (0x0000) | r0 = 0 (0x0000)
+[ALU] Time=               95000 | A=0 (0x0000) | B=2 (0x0002) | ALU_Sel=000 | Result=2 (0x0002)
+[ALU] Time=               95000 | A=0 (0x0000) | B=0 (0x0000) | ALU_Sel=000 | Result=0 (0x0000)
+Instruction 9 | PC=0x0012 | Binary=0x0000
+  ASM:                                   addi $s5, $s5, 4
+  rs=r0 = 0 | rd=r0 = 0
+  ALU Result = 0 (0x0000)
+  Register Write: r0 <= 0 (0x0000)
+  Expected Output:                        $s5 = 4
+------------------------------------------------
+[PC UPDATE] Time=              105000 | PC <= 0x0014
+[RF WRITE] Time=              105000 | Reg[0] <= 0 (0x0000)
+[IMEM] Time=              105000 | PC=0x0014 | Instruction=0x600a
+[CU] Time=              105000 | opcode=0110 | funct=1010 | reg_write=0 | alu_sel=000 | jump=1 | branch_eq=0 | branch_neq=0
+Instruction 10 | PC=0x0014 | Binary=0x600a
+  ASM:                                 addi $s6, $zero, 7
+  rs=r0 = 0 | rd=r0 = 0
+  ALU Result = 0 (0x0000)
+  No register write this cycle.
+  Expected Output:                        $s6 = 7
+------------------------------------------------
+[PC UPDATE] Time=              115000 | PC <= 0x002a
+[IMEM] Time=              115000 | PC=0x002a | Instruction=0x0000
+[CU] Time=              115000 | opcode=0000 | funct=0000 | reg_write=1 | alu_sel=000 | jump=0 | branch_eq=0 | branch_neq=0
+Instruction 11 | PC=0x002a | Binary=0x0000
+  ASM:                                   addi $s6, $s6, 1
+  rs=r0 = 0 | rd=r0 = 0
+  ALU Result = 0 (0x0000)
+  Register Write: r0 <= 0 (0x0000)
+  Expected Output:                        $s6 = 8
+------------------------------------------------
+[PC UPDATE] Time=              125000 | PC <= 0x002c
+[RF WRITE] Time=              125000 | Reg[0] <= 0 (0x0000)
+[IMEM] Time=              125000 | PC=0x002c | Instruction=0x0000
+Instruction 12 | PC=0x002c | Binary=0x0000
+  ASM:                                   beq $s1, $s4, +1
+  rs=r0 = 0 | rd=r0 = 0
+  ALU Result = 0 (0x0000)
+  Register Write: r0 <= 0 (0x0000)
+  Expected Output:               branch not taken
+------------------------------------------------
+[PC UPDATE] Time=              135000 | PC <= 0x002e
+[RF WRITE] Time=              135000 | Reg[0] <= 0 (0x0000)
+[IMEM] Time=              135000 | PC=0x002e | Instruction=0x0000
+Instruction 13 | PC=0x002e | Binary=0x0000
+  ASM:                                 addi $s7, $zero, 3
+  rs=r0 = 0 | rd=r0 = 0
+  ALU Result = 0 (0x0000)
+  Register Write: r0 <= 0 (0x0000)
+  Expected Output:                        $s7 = 3
+------------------------------------------------
+[PC UPDATE] Time=              145000 | PC <= 0x0030
+[RF WRITE] Time=              145000 | Reg[0] <= 0 (0x0000)
+[IMEM] Time=              145000 | PC=0x0030 | Instruction=0x0000
+Instruction 14 | PC=0x0030 | Binary=0x0000
+  ASM:                                   bne $s1, $s2, +1
+  rs=r0 = 0 | rd=r0 = 0
+  ALU Result = 0 (0x0000)
+  Register Write: r0 <= 0 (0x0000)
+  Expected Output:               branch not taken
+------------------------------------------------
+[PC UPDATE] Time=              155000 | PC <= 0x0032
+[RF WRITE] Time=              155000 | Reg[0] <= 0 (0x0000)
+[IMEM] Time=              155000 | PC=0x0032 | Instruction=0x0000
+Instruction 15 | PC=0x0032 | Binary=0x0000
+  ASM:                                 addi $s8, $zero, 2
+  rs=r0 = 0 | rd=r0 = 0
+  ALU Result = 0 (0x0000)
+  Register Write: r0 <= 0 (0x0000)
+  Expected Output:                        $s8 = 2
+------------------------------------------------
+[PC UPDATE] Time=              165000 | PC <= 0x0034
+[RF WRITE] Time=              165000 | Reg[0] <= 0 (0x0000)
+[IMEM] Time=              165000 | PC=0x0034 | Instruction=0x0000
+Instruction 16 | PC=0x0034 | Binary=0x0000
+  ASM:                                  add $s9, $s1, $s9
+  rs=r0 = 0 | rd=r0 = 0
+  ALU Result = 0 (0x0000)
+  Register Write: r0 <= 0 (0x0000)
+  Expected Output:                        $s9 = 5
+------------------------------------------------
+[PC UPDATE] Time=              175000 | PC <= 0x0036
+[RF WRITE] Time=              175000 | Reg[0] <= 0 (0x0000)
+[IMEM] Time=              175000 | PC=0x0036 | Instruction=0x0000
+Instruction 17 | PC=0x0036 | Binary=0x0000
+  ASM:                                sub $s10, $s1, $s10
+  rs=r0 = 0 | rd=r0 = 0
+  ALU Result = 0 (0x0000)
+  Register Write: r0 <= 0 (0x0000)
+  Expected Output:                       $s10 = 5
+------------------------------------------------
+[PC UPDATE] Time=              185000 | PC <= 0x0038
+[RF WRITE] Time=              185000 | Reg[0] <= 0 (0x0000)
+[IMEM] Time=              185000 | PC=0x0038 | Instruction=0x0000
+Instruction 18 | PC=0x0038 | Binary=0x0000
+  ASM:                                       sll $s9, $s1
+  rs=r0 = 0 | rd=r0 = 0
+  ALU Result = 0 (0x0000)
+  Register Write: r0 <= 0 (0x0000)
+  Expected Output:                      $s9 = ???
+------------------------------------------------
+[PC UPDATE] Time=              195000 | PC <= 0x003a
+[RF WRITE] Time=              195000 | Reg[0] <= 0 (0x0000)
+[IMEM] Time=              195000 | PC=0x003a | Instruction=0x0
